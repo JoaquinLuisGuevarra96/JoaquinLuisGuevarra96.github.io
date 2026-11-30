@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Portfolio — A Print Edition</title>
 <meta name="description" content="A print-media style portfolio: projects set as advertisements, essays set in columns.">
+<meta name="theme-color" content="#c9c0ae">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23efe8d8'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' font-weight='700' text-anchor='middle' fill='%2317130f'%3EP%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Portfolio">
+<meta property="og:title" content="My Portfolio — A Print Edition">
+<meta property="og:description" content="Projects set as advertisements, essays set in columns, one portrait: a portfolio printed for the screen.">
+<meta property="og:url" content="https://joaquinluisguevarra96.github.io/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Lora:ital,wght@0,400;0,500;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -73,6 +81,14 @@
   }
 
   /* ——— masthead ——— */
+  .skip{
+    position:fixed;left:8px;top:-48px;z-index:50;
+    background:var(--ink);color:var(--paper);
+    padding:10px 14px;text-decoration:none;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .skip:focus{top:8px}
+
   .masthead{padding-top:22px;text-align:center}
   .masthead .ears{
     display:flex;justify-content:space-between;align-items:center;gap:16px;
@@ -490,6 +506,8 @@
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <div class="paper">
 
   <header class="masthead">
@@ -513,7 +531,7 @@
     <a href="#colophon"><span>Colophon</span><span class="folio">A4</span></a>
   </nav>
 
-  <main>
+  <main id="main" tabindex="-1">
 
     <!-- ——— FRONT PAGE ——— -->
     <section class="hero reveal" id="front">
