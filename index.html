@@ -578,7 +578,7 @@
 
       <div class="ads">
 
-        <article class="ad ad--full" data-zoom tabindex="0" role="button" aria-label="Focus: Aster, a reading list app">
+        <article id="aster" class="ad ad--full" data-zoom tabindex="0" role="button" aria-label="Focus: Aster, a reading list app">
           <span class="ad-tab mono">Full page notice</span>
           <div class="ad-inhead mono">
             <span>Now in circulation</span>
@@ -599,7 +599,7 @@
           </div>
         </article>
 
-        <article class="ad" data-zoom tabindex="0" role="button" aria-label="Focus: Paperweight design system">
+        <article id="paperweight" class="ad" data-zoom tabindex="0" role="button" aria-label="Focus: Paperweight design system">
           <span class="ad-tab mono">Notice 02</span>
           <h3>Paperweight</h3>
           <p class="tagline">A design system for documents, not dashboards.</p>
@@ -607,7 +607,7 @@
           <span class="cutline">See the system</span>
         </article>
 
-        <article class="ad" data-zoom tabindex="0" role="button" aria-label="Focus: Nightshift job board">
+        <article id="nightshift" class="ad" data-zoom tabindex="0" role="button" aria-label="Focus: Nightshift job board">
           <span class="ad-tab mono">Notice 03</span>
           <h3>Nightshift</h3>
           <p class="tagline">A job board that lists fewer jobs, better.</p>
@@ -651,7 +651,7 @@
         <p class="note mono">Essays and think-pieces, set in column measure.</p>
       </div>
 
-      <article class="piece" data-zoom tabindex="0" role="button" aria-label="Read: On Working in Public">
+      <article id="working-in-public" class="piece" data-zoom tabindex="0" role="button" aria-label="Read: On Working in Public">
         <div class="piece-head">
           <span class="piece-eyebrow mono">Essay</span>
           <h3>On Working in Public</h3>
@@ -669,7 +669,7 @@
         </div>
       </article>
 
-      <article class="piece" data-zoom tabindex="0" role="button" aria-label="Read: The Cost of a Clean Abstraction">
+      <article id="clean-abstraction" class="piece" data-zoom tabindex="0" role="button" aria-label="Read: The Cost of a Clean Abstraction">
         <div class="piece-head">
           <span class="piece-eyebrow mono">Think-piece</span>
           <h3>The Cost of a Clean Abstraction</h3>
@@ -750,6 +750,31 @@
   var sourceEl = null;
   var isOpen = false;
   var closing = false;
+  var pushedForZoom = false;
+
+  /* ---- every notice and essay is addressable: #aster, #working-in-public, … ---- */
+  function hashId() { return window.location.hash.slice(1); }
+
+  function cardFromHash() {
+    var el = document.getElementById(hashId());
+    return el && el.hasAttribute("data-zoom") ? el : null;
+  }
+
+  function setHash(id, push) {
+    var url = window.location.pathname + window.location.search + (id ? "#" + id : "");
+    try {
+      if (push) history.pushState({ piece: id }, "", url);
+      else history.replaceState(history.state, "", url);
+    } catch (err) {
+      // contexts that refuse pushState (file://): fall back to the fragment itself
+      window.location.hash = id;
+    }
+  }
+
+  function openPiece(card) {
+    if (card.id && hashId() !== card.id) { setHash(card.id, true); pushedForZoom = true; }
+    openZoom(card);
+  }
 
   function openZoom(source) {
     if (isOpen) return;
@@ -757,6 +782,7 @@
     isOpen = true;
 
     var clone = source.cloneNode(true);
+    clone.removeAttribute("id");
     clone.removeAttribute("tabindex");
     clone.removeAttribute("role");
     clone.removeAttribute("aria-label");
@@ -792,27 +818,45 @@
 
     panel.focus({ preventScroll: true });
     closeBtn.focus({ preventScroll: true });
+    // the browser focuses a deep-linked fragment after this runs; take focus back
+    function grabFocus() {
+      if (isOpen && !panel.contains(document.activeElement)) closeBtn.focus({ preventScroll: true });
+    }
+    setTimeout(grabFocus, 0);
+    if (document.readyState !== "complete") window.addEventListener("load", grabFocus, { once: true });
   }
 
-  function closeZoom() {
+  /* tear the focus view down at once; also the end of the animated close */
+  function closeNow() {
+    if (!isOpen && !closing) return;
+    zoom.classList.remove("is-open");
+    zoom.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("is-locked");
+    panel.style.transition = "none";
+    panel.style.transform = "none";
+    panel.style.opacity = "0";
+    inner.replaceChildren();
+    isOpen = false;
+    closing = false;
+    var back = sourceEl;
+    sourceEl = null;
+    if (!back) return;
+    back.focus({ preventScroll: true });
+    // a deep-linked piece sits far below the fold; bring it into view with the focus
+    back.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "auto" : "smooth" });
+  }
+
+  function closeZoom(fromHistory) {
     if (!isOpen || closing) return;
     closing = true;
 
-    function finish() {
-      zoom.classList.remove("is-open");
-      zoom.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("is-locked");
-      panel.style.transition = "none";
-      panel.style.transform = "none";
-      panel.style.opacity = "0";
-      inner.replaceChildren();
-      isOpen = false;
-      closing = false;
-      if (sourceEl) sourceEl.focus({ preventScroll: true });
-      sourceEl = null;
+    // keep the address bar and the history in step with what is actually open
+    if (!fromHistory) {
+      if (pushedForZoom) { pushedForZoom = false; history.back(); }
+      else if (hashId()) setHash("", false);
     }
 
-    if (reduceMotion.matches || !sourceEl) { finish(); return; }
+    if (reduceMotion.matches || !sourceEl) { closeNow(); return; }
 
     var panelRect = panel.getBoundingClientRect();
     var srcRect = sourceEl.getBoundingClientRect();
@@ -823,12 +867,12 @@
     panel.style.transition = "transform .42s cubic-bezier(.4,0,.7,.2), opacity .3s ease";
     panel.style.transform = "translate3d(" + dx + "px," + dy + "px,0) scale(" + scale + ")";
     panel.style.opacity = "0";
-    setTimeout(finish, 400);
+    setTimeout(closeNow, 400);
   }
 
   document.addEventListener("click", function (event) {
     var card = event.target.closest("[data-zoom]");
-    if (card) { openZoom(card); return; }
+    if (card) { openPiece(card); return; }
     if (event.target.closest("[data-close]")) { closeZoom(); return; }
   });
 
@@ -857,8 +901,18 @@
     var card = event.target.closest && event.target.closest("[data-zoom]");
     if (!card || isOpen) return;
     event.preventDefault();
-    openZoom(card);
+    openPiece(card);
   });
+
+  // deep links and Back/Forward: the URL decides which piece is open
+  function syncFromHash() {
+    var card = cardFromHash();
+    if (card) openZoom(card);          // a no-op when that piece is already open
+    else if (isOpen) closeZoom(true);
+  }
+  window.addEventListener("popstate", syncFromHash);
+  window.addEventListener("hashchange", syncFromHash);
+  syncFromHash();
 })();
 </script>
 </body>

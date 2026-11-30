@@ -23,3 +23,6 @@ Then open <http://127.0.0.1:4321/>.
 - Projects live in the `#advertising` section; essays in `#desk`. The current
   copy is sample text, marked with a `SAMPLE CONTENT` comment in the markup.
 - Contact link: the coupon ad points at the GitHub profile. Change it there.
+- Each notice and essay has a stable id (`#aster`, `#paperweight`, `#nightshift`,
+  `#working-in-public`, `#clean-abstraction`). Open one by URL to show it in the
+  focus view; Back closes it and returns focus to the card.
