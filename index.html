@@ -942,14 +942,18 @@
     if (event.key === "Escape" && isOpen) { closeZoom(); return; }
     if (!isOpen) return;
     if (event.key === "Tab") {
-      // keep focus inside the dialog
-      var list = Array.prototype.slice.call(
-        panel.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])')
+      // controls hidden in the cloned piece are not tab stops, so they cannot be
+      // the ends of the dialog either; only what the reader can reach counts
+      var list = Array.prototype.filter.call(
+        panel.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])'),
+        function (el) { return !el.disabled && el.getClientRects().length > 0; }
       );
       if (!list.length) return;
       var first = list[0];
       var last = list[list.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      if (!panel.contains(document.activeElement)) {
+        event.preventDefault(); first.focus({ preventScroll: true });
+      } else if (event.shiftKey && document.activeElement === first) {
         event.preventDefault(); last.focus({ preventScroll: true });
       } else if (!event.shiftKey && document.activeElement === last) {
         event.preventDefault(); first.focus({ preventScroll: true });
