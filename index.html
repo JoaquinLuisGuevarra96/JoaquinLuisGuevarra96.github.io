@@ -267,11 +267,20 @@
     cursor:pointer;
     transition:transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease;
   }
-  .ad:hover,.ad:focus-visible{
+  .ad:hover{
     transform:translateY(-4px);
     box-shadow:0 16px 34px rgba(40,32,20,.22);
   }
   .ad--full{grid-column:span 6}
+  /* the shareable link of a notice or an essay: one click puts the url on the clipboard */
+  .share{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-3);cursor:copy;
+    border-bottom:1px solid var(--hairline);padding-bottom:2px;
+  }
+  .share:hover,.share.is-copied{color:var(--accent);border-bottom-color:var(--accent)}
+  /* notices wear it as a second tab, opposite the notice number */
+  .ad > .share{position:absolute;top:-9px;right:18px;background:var(--paper);padding:0 7px;border-bottom:0}
   .ad-tab{
     position:absolute;top:-9px;left:18px;
     background:var(--paper);padding:0 7px;color:var(--ink-3);
@@ -291,8 +300,10 @@
   .ad .cutline{
     display:inline-block;margin-top:12px;
     font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-    border-bottom:1px solid var(--ink);padding-bottom:2px;
+    background:none;color:inherit;cursor:pointer;
+    border:0;border-bottom:1px solid var(--ink);padding:0 0 2px;
   }
+  .ad .cutline:hover{color:var(--accent);border-bottom-color:var(--accent)}
   .ad--full .layout{
     display:grid;grid-template-columns:1fr 260px;gap:26px;align-items:start;
   }
@@ -394,6 +405,11 @@
     display:flex;justify-content:space-between;gap:14px;
     color:var(--ink-3);margin-top:14px;
   }
+  .piece-foot button{
+    background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;
+    text-transform:inherit;cursor:pointer;padding:0;border-bottom:1px solid transparent;
+  }
+  .piece-foot button:hover{color:var(--accent);border-bottom-color:var(--accent)}
 
   /* ——— colophon ——— */
   .colophon{padding:32px 0 46px;text-align:center}
@@ -455,7 +471,7 @@
   .zoom-inner .ad,.zoom-inner .piece{
     border:0;box-shadow:none;padding:0;background:none;cursor:auto;transform:none;
   }
-  .zoom-inner .ad-tab,.zoom-inner .cutline,.zoom-inner .piece-foot{display:none}
+  .zoom-inner .ad-tab,.zoom-inner .cutline,.zoom-inner .piece-foot,.zoom-inner .share{display:none}
   .zoom-inner .copy{columns:1;font-size:17.5px;text-align:left;hyphens:none}
   .zoom-inner .layout{grid-template-columns:1fr}
   .zoom-inner .ad-art{aspect-ratio:16/9;max-height:220px}
@@ -578,8 +594,9 @@
 
       <div class="ads">
 
-        <article id="aster" class="ad ad--full" data-zoom tabindex="0" role="button" aria-label="Focus: Aster, a reading list app">
+        <article id="aster" class="ad ad--full" data-zoom>
           <span class="ad-tab mono">Full page notice</span>
+          <a class="share" href="#aster" data-share aria-label="Copy the link to Aster">Copy link</a>
           <div class="ad-inhead mono">
             <span>Now in circulation</span>
             <span>Web application · 2026</span>
@@ -590,7 +607,7 @@
               <p class="tagline">A reading list that closes the tab for you.</p>
               <p class="copy">Aster keeps what you mean to read and quietly files what you finish. Built as a small, fast client with offline sync, keyboard-first navigation and a typographic reading view that treats long articles the way a broadsheet treats columns.</p>
               <p class="copy">Shipped to a few hundred readers, then rewritten once — the second version reads faster and stores less.</p>
-              <span class="cutline">Read the case study</span>
+              <button type="button" class="cutline" aria-label="Focus: Aster, a reading list app">Read the case study</button>
             </div>
             <div class="ad-figure">
               <div class="ad-art">Aa</div>
@@ -599,20 +616,22 @@
           </div>
         </article>
 
-        <article id="paperweight" class="ad" data-zoom tabindex="0" role="button" aria-label="Focus: Paperweight design system">
+        <article id="paperweight" class="ad" data-zoom>
           <span class="ad-tab mono">Notice 02</span>
+          <a class="share" href="#paperweight" data-share aria-label="Copy the link to Paperweight">Copy link</a>
           <h3>Paperweight</h3>
           <p class="tagline">A design system for documents, not dashboards.</p>
           <p class="copy">Tokens, type ramps and layout primitives for products whose main surface is the printed page — invoices, reports, statements. One source of truth for screen and press, with a PDF build that matches the screen down to the rule weights.</p>
-          <span class="cutline">See the system</span>
+          <button type="button" class="cutline" aria-label="Focus: Paperweight design system">See the system</button>
         </article>
 
-        <article id="nightshift" class="ad" data-zoom tabindex="0" role="button" aria-label="Focus: Nightshift job board">
+        <article id="nightshift" class="ad" data-zoom>
           <span class="ad-tab mono">Notice 03</span>
+          <a class="share" href="#nightshift" data-share aria-label="Copy the link to Nightshift">Copy link</a>
           <h3>Nightshift</h3>
           <p class="tagline">A job board that lists fewer jobs, better.</p>
           <p class="copy">An experiment in restraint: one posting per day, curated by hand, with salary bands required and no infinite feed. Built as a static site with a queue and a small editorial tool so publishing takes four minutes.</p>
-          <span class="cutline">Visit the board</span>
+          <button type="button" class="cutline" aria-label="Focus: Nightshift job board">Visit the board</button>
         </article>
 
         <div class="classified">
@@ -651,7 +670,7 @@
         <p class="note mono">Essays and think-pieces, set in column measure.</p>
       </div>
 
-      <article id="working-in-public" class="piece" data-zoom tabindex="0" role="button" aria-label="Read: On Working in Public">
+      <article id="working-in-public" class="piece" data-zoom>
         <div class="piece-head">
           <span class="piece-eyebrow mono">Essay</span>
           <h3>On Working in Public</h3>
@@ -665,11 +684,12 @@
         </div>
         <div class="piece-foot mono">
           <span>Essay · 6 min</span>
-          <span>Continued in focus →</span>
+          <button type="button" aria-label="Read: On Working in Public">Continued in focus →</button>
+          <a class="share" href="#working-in-public" data-share aria-label="Copy the link to On Working in Public">Copy link</a>
         </div>
       </article>
 
-      <article id="clean-abstraction" class="piece" data-zoom tabindex="0" role="button" aria-label="Read: The Cost of a Clean Abstraction">
+      <article id="clean-abstraction" class="piece" data-zoom>
         <div class="piece-head">
           <span class="piece-eyebrow mono">Think-piece</span>
           <h3>The Cost of a Clean Abstraction</h3>
@@ -683,7 +703,8 @@
         </div>
         <div class="piece-foot mono">
           <span>Think-piece · 4 min</span>
-          <span>Continued in focus →</span>
+          <button type="button" aria-label="Read: The Cost of a Clean Abstraction">Continued in focus →</button>
+          <a class="share" href="#clean-abstraction" data-share aria-label="Copy the link to The Cost of a Clean Abstraction">Copy link</a>
         </div>
       </article>
     </section>
@@ -748,9 +769,11 @@
   var inner = document.getElementById("zoomInner");
   var closeBtn = zoom.querySelector(".zoom-close");
   var sourceEl = null;
+  var triggerEl = null;
   var isOpen = false;
   var closing = false;
   var pushedForZoom = false;
+  var baseTitle = document.title;
 
   /* ---- every notice and essay is addressable: #aster, #working-in-public, … ---- */
   function hashId() { return window.location.hash.slice(1); }
@@ -771,14 +794,41 @@
     }
   }
 
-  function openPiece(card) {
+  function openPiece(card, trigger) {
     if (card.id && hashId() !== card.id) { setHash(card.id, true); pushedForZoom = true; }
-    openZoom(card);
+    openZoom(card, trigger);
   }
 
-  function openZoom(source) {
+  /* the address of a piece, copied without touching the address bar */
+  function shareUrl(id) {
+    return window.location.origin + window.location.pathname + window.location.search + "#" + id;
+  }
+
+  var shareLabelTimer = null;
+
+  function copyShareLink(link) {
+    var id = link.getAttribute("href").slice(1);
+    // no clipboard (insecure context): open the piece so the url is in the address bar
+    if (!navigator.clipboard) { openPiece(document.getElementById(id)); return; }
+    navigator.clipboard.writeText(shareUrl(id)).then(function () {
+      clearTimeout(shareLabelTimer);
+      link.textContent = "Copied";
+      link.classList.add("is-copied");
+      shareLabelTimer = setTimeout(function () {
+        link.textContent = "Copy link";
+        link.classList.remove("is-copied");
+      }, 1600);
+    }, function () {
+      // permission refused: same fallback, the url ends up in the address bar
+      openPiece(document.getElementById(id));
+    });
+  }
+
+  function openZoom(source, trigger) {
     if (isOpen) return;
     sourceEl = source;
+    // the control that opened the view, so close can hand focus back to it
+    triggerEl = trigger || source.querySelector("button");
     isOpen = true;
 
     var clone = source.cloneNode(true);
@@ -788,6 +838,10 @@
     clone.removeAttribute("aria-label");
     clone.removeAttribute("data-zoom");
     inner.replaceChildren(clone);
+
+    // the tab names the piece that is open; closeNow puts the edition title back
+    var headline = clone.querySelector("h3");
+    if (headline) document.title = headline.textContent.replace(/\s+/g, " ").trim();
 
     zoom.classList.add("is-open");
     zoom.setAttribute("aria-hidden", "false");
@@ -838,7 +892,9 @@
     inner.replaceChildren();
     isOpen = false;
     closing = false;
-    var back = sourceEl;
+    document.title = baseTitle;
+    var back = triggerEl || sourceEl;
+    triggerEl = null;
     sourceEl = null;
     if (!back) return;
     back.focus({ preventScroll: true });
@@ -871,8 +927,14 @@
   }
 
   document.addEventListener("click", function (event) {
+    var share = event.target.closest("[data-share]");
+    if (share) {
+      // a modified click stays an ordinary link: new tab, copy address, …
+      if (!event.metaKey && !event.ctrlKey && !event.shiftKey) { event.preventDefault(); copyShareLink(share); }
+      return;
+    }
     var card = event.target.closest("[data-zoom]");
-    if (card) { openPiece(card); return; }
+    if (card) { openPiece(card, event.target.closest("button") || card.querySelector("button")); return; }
     if (event.target.closest("[data-close]")) { closeZoom(); return; }
   });
 
@@ -893,15 +955,6 @@
         event.preventDefault(); first.focus({ preventScroll: true });
       }
     }
-  });
-
-  // only the focused card should open from the keyboard
-  document.addEventListener("keydown", function (event) {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    var card = event.target.closest && event.target.closest("[data-zoom]");
-    if (!card || isOpen) return;
-    event.preventDefault();
-    openPiece(card);
   });
 
   // deep links and Back/Forward: the URL decides which piece is open
