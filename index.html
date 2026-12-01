@@ -402,12 +402,19 @@
     text-transform:uppercase;color:var(--ink-3);
   }
   .piece-foot{
-    display:flex;justify-content:space-between;gap:14px;
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;
     color:var(--ink-3);margin-top:14px;
   }
+  /* reading time on the left, the two actions on the right, together on a phone */
+  .piece-actions{
+    display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:6px 14px;
+    flex:1 1 auto;
+  }
+  .piece-actions > *{flex:0 0 auto;white-space:nowrap}
   .piece-foot button{
-    background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;
-    text-transform:inherit;cursor:pointer;padding:0;border-bottom:1px solid transparent;
+    background:none;border:0;border-bottom:1px solid var(--hairline);
+    color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;
+    cursor:pointer;padding:0 0 2px;
   }
   .piece-foot button:hover{color:var(--accent);border-bottom-color:var(--accent)}
 
@@ -684,8 +691,10 @@
         </div>
         <div class="piece-foot mono">
           <span>Essay · 6 min</span>
-          <button type="button" aria-label="Read: On Working in Public">Continued in focus →</button>
-          <a class="share" href="#working-in-public" data-share aria-label="Copy the link to On Working in Public">Copy link</a>
+          <span class="piece-actions">
+            <button type="button" aria-label="Read: On Working in Public">Continued in focus →</button>
+            <a class="share" href="#working-in-public" data-share aria-label="Copy the link to On Working in Public">Copy link</a>
+          </span>
         </div>
       </article>
 
@@ -703,8 +712,10 @@
         </div>
         <div class="piece-foot mono">
           <span>Think-piece · 4 min</span>
-          <button type="button" aria-label="Read: The Cost of a Clean Abstraction">Continued in focus →</button>
-          <a class="share" href="#clean-abstraction" data-share aria-label="Copy the link to The Cost of a Clean Abstraction">Copy link</a>
+          <span class="piece-actions">
+            <button type="button" aria-label="Read: The Cost of a Clean Abstraction">Continued in focus →</button>
+            <a class="share" href="#clean-abstraction" data-share aria-label="Copy the link to The Cost of a Clean Abstraction">Copy link</a>
+          </span>
         </div>
       </article>
     </section>
